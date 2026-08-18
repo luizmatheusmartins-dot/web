@@ -16,8 +16,13 @@
   --cor-botao: #000000;
 
 }
+
 .tema-escuro a {
     color: var(--cor-secundaria);
+}
+
+.tema-escuro p {
+    color: var(--cor-texto);
 }
 
 body{
