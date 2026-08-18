@@ -1,18 +1,18 @@
 ;:root{
   --cor-primaria: #479b03;
   --cor-secundaria: #8ec561;
-  --cor-fundo: #ffffff;
+  --cor-fundo: #00f8d7;
   --cor-texto: #151428;
-  --cor-contraste: #f3eef7;
-  --cor-botao: #f9f9f9;
+  --cor-contraste: #7100ce;
+  --cor-botao: #ee0707;
 }
 
 .tema-escuro {
   --cor-primaria: #0d039b;
   --cor-secundaria: #6050b8;
   --cor-fundo: #000000;
-  --cor-texto: #ffffff;
-  --cor-contraste: #000000;s
+  --cor-texto: #ffbc02;
+  --cor-contraste: #852323;s
   --cor-botao: #000000;
 
 }
