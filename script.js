@@ -1,30 +1,49 @@
- const botoes = document.querySelectorAll("button");
-        
-  botoes.forEach( function(botao){
+// --- 1. LÓGICA DAS CURTIDAS (APENAS BOTÕES DENTRO DOS ARTIGOS) ---
+const botoesCurtir = document.querySelectorAll(".btn-curtir");
+
+botoesCurtir.forEach(function(botao) {
     let curtiu = false;
-    botao.addEventListener("click", botaoClicado);         
-    function botaoClicado(){
-        console.log("fui clicado");
-        let texto = botao.querySelector("span");
-         if (curtiu === false){
-            texto.textContent++;
+    botao.addEventListener("click", function() {
+        let spanTexto = botao.querySelector("span");
+        let contadorAtual = parseInt(spanTexto.textContent);
+        
+        if (!curtiu) {
+            spanTexto.textContent = contadorAtual + 1;
             curtiu = true;
-        } else{
-            texto.textContent--;
+        } else {
+            spanTexto.textContent = contadorAtual - 1;
             curtiu = false;
-         }
-      }
- } )
+        }
+    });
+});
 
- const btnTemaEscuro = document.querySelector(".btn-tema-escuro");
+// --- 2. LÓGICA DO TEMA ESCURO / CLARO ---
+const btnTemaEscuro = document.getElementById("toggle-theme");
 
- btnTemaEscuro.addEventListener("click", mudatema);
+// Função para atualizar o ícone do botão
+function atualizarIcone(ehEscuro) {
+    btnTemaEscuro.textContent = ehEscuro ? "☀️" : "🌙";
+}
 
- function mudatema() {
-    const corpoPagina = document.body;
-    if (corpoPagina.classList.contains("tema-escuro")) {
-    corpoPagina.classList.remove("tema-escuro");
-    } else {
-    corpoPagina.classList.add("tema-escuro");
-    }
- }
+// Verifica se o usuário já salvou a preferência anteriormente
+const temaSalvo = localStorage.getItem("tema_curitiba");
+
+if (temaSalvo === "dark") {
+    document.body.classList.add("tema-escuro");
+    atualizarIcone(true);
+} else {
+    atualizarIcone(false);
+}
+
+// Evento de clique no botão do tema
+btnTemaEscuro.addEventListener("click", function() {
+    document.body.classList.toggle("tema-escuro");
+    
+    const ehModoEscuro = document.body.classList.contains("tema-escuro");
+    
+    // Salva no localStorage para não perder ao recarregar a página
+    localStorage.setItem("tema_curitiba", ehModoEscuro ? "dark" : "light");
+    
+    // Troca o ícone (Sol para modo escuro, Lua para modo claro)
+    atualizarIcone(ehModoEscuro);
+});
